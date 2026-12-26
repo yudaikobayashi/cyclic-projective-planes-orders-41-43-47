@@ -1,11 +1,13 @@
 # Cyclic projective planes of orders 41, 43 and 47 are Desarguesian
 
-**Theorem.** Every cyclic projective plane of order 41, 43 or 47 is Desarguesian. Equivalently, for
+**Theorem (computer-assisted).** Every cyclic projective plane of order 41, 43 or 47 is Desarguesian. Equivalently, for
 (n, v) = (41, 1723), (43, 1893), (47, 2257), every (v, n+1, 1) difference set in Z_v is equivalent to a Singer
 difference set (equivalence: D ↦ tD + g with t a unit of Z_v and g ∈ Z_v).
 
 The proof is an exhaustive computer search, carried out by programs written independently of each other
-(three for order 41, two for orders 43 and 47). All of them find exactly one equivalence class, and it is the Singer class.
+(four programs in three independent lines for order 41, two programs for orders 43 and 47). All of them find exactly
+one equivalence class, and it is the Singer class. There is no machine-checkable certificate that the searches are
+exhaustive; see [Limitations](#limitations). The reductions are proved in [`notes.md`](notes.md).
 
 > Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed.
 
@@ -16,13 +18,17 @@ The proof is an exhaustive computer search, carried out by programs written inde
   n ∈ {2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 25, 27, 32}, Bruck (1960) for n ∈ {49, 64, 81}, Law and Wong (2008) for n ∈ {121, 256}.
   So 41, 43, 47 were the three smallest open orders, and with them the statement holds for all n ≤ 49
   (42, 44, 45, 46, 48 are not prime powers, so there is no cyclic plane of these orders by Gordon 1994). The smallest open order is now 53.
-- S. Hande, *Uniqueness of cyclic projective planes of order m² for twenty-five new values of m* (preprint, 2026,
+- S. Hande, *Uniqueness of cyclic projective planes of order m² for twenty-five new values of m* (preprint,
+  Hexagon 2612.00998v1, December 2026, [PDF](https://hexagonmath.org/pdf/2612.00998),
   [repository](https://github.com/square-order-planes/cyclic-planes-square-orders)) treats square orders m² and needs the
   classification for order m as input. Its closing remarks state that "no such classification is known for
   m ∈ {41, 43, 47}". The theorem above supplies this input; we have not carried out the square-order computation
   for 41², 43², 47² and make no claim about those orders.
 - Literature searched: the papers above (texts read: the author-hosted version of Huang–Schmidt and the Hande preprint),
-  web searches for later work on uniqueness of cyclic planes / planar cyclic difference sets. MathSciNet was not available.
+  web searches for later work on uniqueness of cyclic planes / planar cyclic difference sets, the papers citing
+  Huang–Schmidt that we could find. MathSciNet was not available. We could not obtain the full texts of Hall (1947) and
+  McFarland–Rice (1978); Hall's multiplier theorem is used as quoted in Huang–Schmidt (Result 4), and the fixed
+  translate is derived directly in [`notes.md`](notes.md), Section 3.
 - Existence questions are not touched: by Gordon (1994) and Baumert–Gordon (2004) a cyclic planar difference set of
   order n < 2·10⁹ exists only for prime powers n.
 
@@ -77,6 +83,7 @@ containing 1, by exact cover on orbits, split into 64 parts.
 | 41 | 1723 | implementation 1 | 80,383 root options | 1 | 1 | yes |
 | 41 | 1723 | implementation 2 | 1,610 root options, 6,248,174 nodes | 14 | 1 | yes |
 | 41 | 1723 | third check | 64 parts, 608,795,077 nodes | 14 | 1 | – |
+| 41 | 1723 | `order-41-mrv` | 1,658 root options, about 1.9·10⁸ nodes | 14 | 1 | yes |
 | 43 | 1893 | implementation 1 | 297 root options | 2 | 1 | yes |
 | 43 | 1893 | implementation 2 | 2,271 root options, 1,601,885 nodes | 10 | 1 | yes |
 | 47 | 2257 | implementation 1 | 122,409 root options (5 configurations) | 1 | 1 | yes |
@@ -86,9 +93,42 @@ containing 1, by exact cover on orbits, split into 64 parts.
   check, 14, 10, 14 is exactly the number of sets of the Singer class in the respective normal form (checked by
   `implementation-2/classify.py`), so the count is what uniqueness predicts.
 - The third check does not build a Singer set itself; its 14 sets form one class under multiplication by units.
+- `order-41-mrv` is the first program written for order 41. Implementation 1 was developed from it, so the two count as
+  one line of development; implementation 2 and the third check share no code with them or with each other.
+  Of its 1,658 root options, 84 are rejected at once (the option cannot be added to the root set) and leave no
+  completion line; they are listed in `order-41-mrv/rejected-root-options.txt`.
 - Controls with the same programs and settings: n = 23, 29, 31, 37 (both implementations; known by Huang–Schmidt), each
   giving one class, the Singer class. Outputs are in `implementation-1/out/ctl_*.txt` and `implementation-2/result_*.txt`.
 - Image vectors computed by `img.cpp` for v = 553 (mod 7) and v = 871 (mod 13) agree with Lemmas 23 and 24 of Huang–Schmidt.
+
+## Checking the included records
+
+```
+python verify-solutions.py    # prints ALL OK
+python audit-complete.py      # prints ALL COMPLETE ...
+```
+
+Both take a few seconds and do not repeat the searches. `verify-solutions.py` shares no code with the search programs
+or their classification scripts. It reads every recorded set and checks that it is a planar difference set fixed by
+x ↦ qx, that it is equivalent to a Singer set built from F_q[x]/(x³ + x + c), and that the lists found by
+implementation 2, the third check and `order-41-mrv` are exactly the lists of all sets of the Singer class in the
+respective normal form (14, 10, 14 sets). `audit-complete.py` re-counts the completion records: every root option,
+chunk and part of every search is present.
+
+## Limitations
+
+- **No certificate of exhaustiveness.** The theorem rests on exhaustive searches. Their correctness is supported by the
+  agreement of independently written programs and by the controls, not by a machine-checkable proof. Nothing is formalized.
+- **Two complete searches for orders 43 and 47** (implementations 1 and 2). Order 41 has four, in three independent lines.
+- **The SAT check for order 41 is incomplete.** A SAT encoding split into 573 cubes was run for cubes 76–573 (no
+  solution there, as predicted: the Singer representative lies in cube 5) and then stopped. Cubes 1–75 were not run.
+  It is not used as evidence; the encoding and cube records are in `order-41-sat-partial/`.
+- **One machine, one compiler.** All searches ran on the same PC (Windows 11, g++ 16.1.0, MinGW-w64). Hardware or
+  compiler faults are covered only by the redundancy between programs.
+- **The stronger normalization of implementation 1** (image vectors, least-ratio rule) is used by that program only
+  and is justified by the argument sketched below. The theorem does not depend on it: implementation 2 uses only the
+  simple normalization, proved in [`notes.md`](notes.md), Section 3.
+- **Orders 53 and 59 are open.** Nothing is claimed about them, nor about non-cyclic planes.
 
 ## Files
 
@@ -107,6 +147,13 @@ implementation-2/
   run/<n>_<case>/   raw chunk outputs    sols_<n>.txt, result_<n>.txt
 order-41-third-check/
   pdsO.cpp, worker.sh, merge.py, pdsO_1723_<k>of64.txt, merge-output.txt
+order-41-mrv/
+  mrv.cpp, driver.py, singer_check.py, run_1723/ (raw outputs), rejected-root-options.txt
+order-41-sat-partial/
+  enum_sat.py, check.py, singer_cube.py, cubes_1723_*.txt   (incomplete, not used as evidence)
+notes.md              statement, prior work, reductions with proofs, results, limitations
+verify-solutions.py   independent re-check of all recorded sets
+audit-complete.py     re-count of the completion records
 ```
 
 ## Reproducing
@@ -143,7 +190,8 @@ Finished root options, chunks and parts are skipped on a rerun, so the included 
 - D. M. Gordon, The prime power conjecture is true for n < 2,000,000, Electron. J. Combin. 1 (1994) R6.
 - M. Hall, Jr., Cyclic projective planes, Duke Math. J. 14 (1947) 1079–1090.
 - M. Hall, Jr., A survey of difference sets, Proc. Amer. Math. Soc. 7 (1956) 975–986.
-- S. Hande, Uniqueness of cyclic projective planes of order m² for twenty-five new values of m, preprint (2026),
+- S. Hande, Uniqueness of cyclic projective planes of order m² for twenty-five new values of m, preprint,
+  Hexagon 2612.00998v1 (December 2026), https://hexagonmath.org/pdf/2612.00998; code and data:
   https://github.com/square-order-planes/cyclic-planes-square-orders
 - Y. Huang, B. Schmidt, Uniqueness of some cyclic projective planes, Des. Codes Cryptogr. 50 (2009) 253–266.
 - H. F. Law, P. P. W. Wong, On quadratic extensions of cyclic projective planes, in: Algebraic Geometry and Its Applications, World Scientific (2008) 434–466.
@@ -152,4 +200,4 @@ Finished root options, chunks and parts are skipped on a rerun, so the included 
 
 ## License
 
-Text and data: CC BY 4.0 (`LICENSE`). Code: MIT (`LICENSE-CODE`).
+Text and data: CC BY 4.0 (`LICENSE`). Code: MIT (`LICENSE-CODE`). How to cite: `CITATION.cff`.

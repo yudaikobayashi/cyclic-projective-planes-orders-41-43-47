@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below (attribution is required)."
+title: "Cyclic projective planes of orders 41, 43 and 47 are Desarguesian"
+type: software
+authors:
+  - family-names: "Kobayashi"
+    given-names: "Yudai"
+    alias: "yudaikobayashi"
+abstract: "Every cyclic projective plane of order 41, 43 or 47 is Desarguesian; equivalently, every planar difference set in Z_1723, Z_1893 or Z_2257 is equivalent to a Singer difference set. These were the three smallest orders left open by Huang and Schmidt (2009), so every cyclic projective plane of order less than 53 is Desarguesian. The proof is an exhaustive computer search over unions of orbits of the multiplier, carried out by independently written programs (four for order 41, two for orders 43 and 47) whose outputs agree; all raw outputs and two scripts that re-check them are included. There is no machine-checkable certificate of exhaustiveness. Derivations and programs were mostly made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed."
+date-released: 2026-12-27
+url: "https://github.com/yudaikobayashi/cyclic-projective-planes-orders-41-43-47"
+repository-code: "https://github.com/yudaikobayashi/cyclic-projective-planes-orders-41-43-47"
+license:
+  - "CC-BY-4.0"
+  - "MIT"
+keywords:
+  - "projective plane"
+  - "cyclic projective plane"
+  - "planar difference set"
+  - "Singer difference set"
+  - "Desarguesian plane"
+  - "multiplier theorem"
+  - "exhaustive search"
+preferred-citation:
+  type: generic
+  title: "Cyclic projective planes of orders 41, 43 and 47 are Desarguesian"
+  authors:
+    - family-names: "Kobayashi"
+      given-names: "Yudai"
+  year: 2026
+  url: "https://github.com/yudaikobayashi/cyclic-projective-planes-orders-41-43-47"
+  notes: "Not peer reviewed"
