@@ -1,0 +1,2 @@
+parts missing: [] nodes 608795077 PDS containing 1: 14
+classes under F_p^*: 1

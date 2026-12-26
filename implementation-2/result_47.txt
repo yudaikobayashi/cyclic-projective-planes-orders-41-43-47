@@ -1,0 +1,6 @@
+n=47 v=2257: Singer from f=x^3+29x^2+26x+46 (verified PDS)
+  47_A1: root options 2144, chunks missing 0, chunks done 536, nodes 34723938, cpu 15429.0s, solution lines 14, .err files 0
+  47_B: root options 0, chunks missing 0, chunks done 1, nodes 0, cpu 0.0s, solution lines 0, .err files 0
+  SEARCH COMPLETE (all cases ['A1', 'B'], all chunks present, no error files): True
+  total nodes 34723938, attempts 921450067, cpu 15429.0s; distinct solutions 14; equivalence classes 1; all equivalent to Singer: True
+  Singer-class sets containing 1 in normal form: 14; all of them found: True; found solutions containing 1: 14

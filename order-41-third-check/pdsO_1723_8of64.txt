@@ -1,0 +1,1 @@
+p=1723 d=42 l=41 SCAN=4 part 8/64: found 0 (distinct 0), nodes 8695427, CPU 19625.0s

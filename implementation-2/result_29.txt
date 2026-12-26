@@ -1,0 +1,6 @@
+n=29 v=871: Singer from f=x^3+14x^2+11x+2 (verified PDS)
+  29_A1: root options 758, chunks missing 0, chunks done 8, nodes 104522, cpu 0.9s, solution lines 9, .err files 0
+  29_B: root options 0, chunks missing 0, chunks done 1, nodes 0, cpu 0.0s, solution lines 0, .err files 0
+  SEARCH COMPLETE (all cases ['A1', 'B'], all chunks present, no error files): True
+  total nodes 104522, attempts 163929, cpu 0.9s; distinct solutions 9; equivalence classes 1; all equivalent to Singer: True
+  Singer-class sets containing 1 in normal form: 9; all of them found: True; found solutions containing 1: 9

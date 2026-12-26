@@ -1,0 +1,7 @@
+n=31 v=993: Singer from f=x^3+4x^2+1x+7 (verified PDS)
+  31_A1: root options 817, chunks missing 0, chunks done 9, nodes 2655, cpu 0.2s, solution lines 6, .err files 0
+  31_A2: root options 254, chunks missing 0, chunks done 3, nodes 704, cpu 0.1s, solution lines 0, .err files 0
+  31_B: root options 0, chunks missing 0, chunks done 1, nodes 0, cpu 0.0s, solution lines 0, .err files 0
+  SEARCH COMPLETE (all cases ['A1', 'A2', 'B'], all chunks present, no error files): True
+  total nodes 3359, attempts 119819, cpu 0.3s; distinct solutions 6; equivalence classes 1; all equivalent to Singer: True
+  Singer-class sets containing 1 in normal form: 6; all of them found: True; found solutions containing 1: 6

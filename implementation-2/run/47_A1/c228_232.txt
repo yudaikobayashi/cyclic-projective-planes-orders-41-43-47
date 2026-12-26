@@ -1,0 +1,1 @@
+DONE nodes=39256 attempts=1743125 cpu=25.23 sols=0 L0=744

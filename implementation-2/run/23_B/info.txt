@@ -1,0 +1,4 @@
+L0=28 N=185 Korb=8 ROOTOPT=2
+chunk=100
+args=[553, 23, 'B', 0, 0, 0, 0]
+env={'GW': '1000'}

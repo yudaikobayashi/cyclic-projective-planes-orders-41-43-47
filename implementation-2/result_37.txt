@@ -1,0 +1,7 @@
+n=37 v=1407: Singer from f=x^3+10x^2+10x+33 (verified PDS)
+  37_A1: root options 1216, chunks missing 0, chunks done 25, nodes 302184, cpu 10.3s, solution lines 8, .err files 0
+  37_A2: root options 504, chunks missing 0, chunks done 11, nodes 5957, cpu 0.7s, solution lines 0, .err files 0
+  37_B: root options 138, chunks missing 0, chunks done 3, nodes 9625, cpu 0.2s, solution lines 0, .err files 0
+  SEARCH COMPLETE (all cases ['A1', 'A2', 'B'], all chunks present, no error files): True
+  total nodes 317766, attempts 650513, cpu 11.2s; distinct solutions 8; equivalence classes 1; all equivalent to Singer: True
+  Singer-class sets containing 1 in normal form: 8; all of them found: True; found solutions containing 1: 8

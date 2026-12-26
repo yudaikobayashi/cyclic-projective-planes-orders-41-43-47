@@ -1,0 +1,2 @@
+v=2257 n=47: 1 distinct solutions, 1 equivalence class(es); solutions per class: [1]
+Singer set from x^3+0x^2+1x+4: all solutions equivalent to Singer: True; classes equal to Singer: [True]
